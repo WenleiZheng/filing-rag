@@ -1,0 +1,29 @@
+[project]
+name = "filing-rag"
+version = "0.1.0"
+description = "Question answering over SEC filings with page citations, measured against human-labelled evidence"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=2", "pypdfium2>=4"]
+
+[project.optional-dependencies]
+models = ["sentence-transformers>=3", "mlx-lm>=0.24; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.7"]
+
+[project.scripts]
+filing-rag = "filingrag.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 110
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/filingrag"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

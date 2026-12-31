@@ -1,0 +1,156 @@
+{
+  "chunks": 46477,
+  "filings": 84,
+  "dev_questions": 58,
+  "test_questions": 92,
+  "routing": {
+    "dev": {
+      "keeps_an_evidence_filing": 1.0,
+      "median_filings_searched": 1.0
+    },
+    "test": {
+      "keeps_an_evidence_filing": 0.989,
+      "median_filings_searched": 1.0
+    }
+  },
+  "splits": {
+    "dev": {
+      "bm25": {
+        "recall@1": 0.155,
+        "recall@3": 0.19,
+        "recall@5": 0.207,
+        "recall@10": 0.224,
+        "mrr@10": 0.179
+      },
+      "dense": {
+        "recall@1": 0.181,
+        "recall@3": 0.345,
+        "recall@5": 0.491,
+        "recall@10": 0.586,
+        "mrr@10": 0.329
+      },
+      "hybrid": {
+        "recall@1": 0.216,
+        "recall@3": 0.284,
+        "recall@5": 0.345,
+        "recall@10": 0.509,
+        "mrr@10": 0.295
+      },
+      "bm25 + routing": {
+        "recall@1": 0.198,
+        "recall@3": 0.276,
+        "recall@5": 0.353,
+        "recall@10": 0.44,
+        "mrr@10": 0.274
+      },
+      "dense + routing": {
+        "recall@1": 0.241,
+        "recall@3": 0.491,
+        "recall@5": 0.552,
+        "recall@10": 0.655,
+        "mrr@10": 0.414
+      },
+      "hybrid + routing": {
+        "recall@1": 0.284,
+        "recall@3": 0.397,
+        "recall@5": 0.44,
+        "recall@10": 0.612,
+        "mrr@10": 0.386
+      },
+      "hybrid + routing + rerank": {
+        "recall@1": 0.241,
+        "recall@3": 0.44,
+        "recall@5": 0.474,
+        "recall@10": 0.603,
+        "mrr@10": 0.381
+      },
+      "dense + routing + rerank": {
+        "recall@1": 0.293,
+        "recall@3": 0.457,
+        "recall@5": 0.5,
+        "recall@10": 0.603,
+        "mrr@10": 0.406
+      }
+    },
+    "test": {
+      "bm25": {
+        "recall@1": 0.049,
+        "recall@3": 0.125,
+        "recall@5": 0.136,
+        "recall@10": 0.161,
+        "mrr@10": 0.094
+      },
+      "dense": {
+        "recall@1": 0.141,
+        "recall@3": 0.332,
+        "recall@5": 0.402,
+        "recall@10": 0.516,
+        "mrr@10": 0.265
+      },
+      "hybrid": {
+        "recall@1": 0.103,
+        "recall@3": 0.228,
+        "recall@5": 0.304,
+        "recall@10": 0.408,
+        "mrr@10": 0.194
+      },
+      "bm25 + routing": {
+        "recall@1": 0.103,
+        "recall@3": 0.199,
+        "recall@5": 0.237,
+        "recall@10": 0.335,
+        "mrr@10": 0.182
+      },
+      "dense + routing": {
+        "recall@1": 0.261,
+        "recall@3": 0.44,
+        "recall@5": 0.56,
+        "recall@10": 0.663,
+        "mrr@10": 0.408
+      },
+      "hybrid + routing": {
+        "recall@1": 0.163,
+        "recall@3": 0.38,
+        "recall@5": 0.435,
+        "recall@10": 0.582,
+        "mrr@10": 0.308
+      },
+      "hybrid + routing + rerank": {
+        "recall@1": 0.179,
+        "recall@3": 0.386,
+        "recall@5": 0.489,
+        "recall@10": 0.614,
+        "mrr@10": 0.345
+      },
+      "dense + routing + rerank": {
+        "recall@1": 0.179,
+        "recall@3": 0.413,
+        "recall@5": 0.527,
+        "recall@10": 0.652,
+        "mrr@10": 0.355
+      }
+    }
+  },
+  "test_recall@5_differences": {
+    "hybrid + routing minus hybrid": [
+      0.057,
+      0.215
+    ],
+    "hybrid + routing minus bm25 + routing": [
+      0.106,
+      0.295
+    ],
+    "hybrid + routing + rerank minus hybrid + routing": [
+      -0.034,
+      0.141
+    ],
+    "dense + routing minus hybrid + routing": [
+      0.048,
+      0.204
+    ],
+    "dense + routing + rerank minus dense + routing": [
+      -0.103,
+      0.043
+    ]
+  }
+}
