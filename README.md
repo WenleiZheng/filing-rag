@@ -7,6 +7,17 @@ citations. The point of the project is to find out **which stage fails**, using
 [FinanceBench](https://github.com/patronus-ai/financebench): 150 questions whose answers and evidence pages were
 labelled by people.
 
+![Recall at 5 by retrieval method, and numeric answers correct with no pages, retrieved pages and labelled pages](docs/results.png)
+
+## In 30 seconds
+
+| | |
+|---|---|
+| **Problem** | A RAG system gives a wrong number. Was it the search or the model? |
+| **Approach** | Measure each stage separately against pages and answers labelled by people (FinanceBench, 84 filings). |
+| **Finding** | Picking the right filing first lifts recall@5 from 0.40 to 0.56. Even with the right pages the model gets only 19 of 35. |
+| **Limit** | 35 numeric test questions, one local model, one run. |
+
 ## Results
 
 **Retrieval**, share of labelled evidence pages found in the top 5 pages:
