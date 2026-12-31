@@ -58,6 +58,12 @@ def test_grading_handles_units_signs_and_tolerance():
     assert grade.correct("(1,577)", "$1577.00", question)
     assert not grade.correct("$1,749", "$1577.00", question)
     assert not grade.correct("NOT FOUND", "$1577.00", question)
+    # close is not correct: last year's figure, or an arithmetic slip
+    assert not grade.correct("12,672", "$12645.00", question)
+    assert not grade.correct("101.1%", "101.5%", "ratio?")
+    assert not grade.correct("1.74", "1.73", "ratio?")
+    assert grade.correct("1.731", "1.73", "ratio?")
+    assert grade.correct("3,215.4", "$3215.00", "amount?") and grade.correct("8.738", "$8.70", "ratio?")
     assert not grade.correct("between 3 and 5", "4", "ratio?")
     assert grade.correct("In FY2022 it was 0.4%", "0.4%", "CAGR?")
     assert grade.is_numeric("1.33") and not grade.is_numeric("Yes, by 1.1%")
